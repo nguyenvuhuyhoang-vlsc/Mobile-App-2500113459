@@ -1,4 +1,4 @@
-package vn.edu.vlsc.lab3
+package vn.edu.vlsc.vlsc_ainotes_lab07
 
 import org.junit.Test
 

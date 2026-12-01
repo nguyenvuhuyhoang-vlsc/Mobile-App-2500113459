@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "lab4b buoi 06"
+rootProject.name = "VLSC_AINotes_Lab07"
 include(":app")
  
