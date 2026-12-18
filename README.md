@@ -52,7 +52,7 @@
 
 | Màn hình 1: Danh sách lịch uống thuốc | Màn hình 2: Thêm/Sửa & Gemini AI |
 | :---: | :---: |
-| ![Màn hình 1](screenshots/screen1_main.png) | ![Màn hình 2](screenshots/screen2_add_edit_ai.png) |
+| <img src="screenshots/screen1_main.png" width="280"/> | <img src="screenshots/screen2_add_edit_ai.png" width="280"/> |
 
 *(Ảnh màn hình giao diện được lưu trong thư mục `screenshots/`)*
 
