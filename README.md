@@ -1,33 +1,43 @@
-# Lab 8a – VLSC AI Chatbot (Gemini API Text)
+# Lab 6: RESTful API & Retrofit (FakeStoreAPI)
 
-Ứng dụng Android **VLSC AI Chatbot** sử dụng Google Gemini API (`gemini-1.5-flash`), hỗ trợ hỏi đáp văn bản, hiển thị hội thoại trên `RecyclerView` theo kiến trúc MVVM (Model-View-ViewModel) với Coroutines và Retrofit.
+Ứng dụng Android kết nối RESTful API FakeStoreAPI để hiển thị danh sách sản phẩm và chi tiết sản phẩm theo kiến trúc MVVM, sử dụng Retrofit 2, OkHttp Logging Interceptor, Coroutines và Coil.
 
 ## 🚀 Tính năng chính
-- **Hỏi đáp thông minh với Gemini API**: Gửi câu hỏi văn bản tới Google Gemini và nhận câu trả lời thời gian thực.
-- **Giao diện Chat trực quan**: Sử dụng `RecyclerView` với `ChatAdapter` phân loại bong bóng chat của người dùng (phải) và AI (trái).
-- **Tự động cuộn (Auto-scroll)**: Tự động cuộn xuống tin nhắn mới nhất khi có tin nhắn gửi đi hoặc phản hồi từ AI.
-- **Kiến trúc MVVM**: Tách biệt rõ ràng giữa Model (`ChatMessage`), Repository, ViewModel (`ChatViewModel`) và View (`MainActivity`).
-- **Toàn bộ chuỗi hiển thị lưu trong `strings.xml`**: Hỗ trợ đa ngôn ngữ và chuẩn hóa chuỗi UI.
+- **Hiển thị danh sách sản phẩm**: Sử dụng `RecyclerView` tối ưu hiệu năng với `ListAdapter` & `DiffUtil`.
+- **Xem chi tiết sản phẩm**: Nhấn vào sản phẩm bất kỳ để chuyển sang `DetailActivity`, gọi API `@GET("products/{id}")` hiển thị chi tiết mô tả và đánh giá sản phẩm.
+- **Xử lý trạng thái UI**: Hiển thị `ProgressBar` khi tải dữ liệu, hiển thị thông báo lỗi và nút **Thử lại** khi không có kết nối mạng.
+- **Ghi log mạng**: Cấu hình `HttpLoggingInterceptor` (Level BODY) giúp gỡ lỗi kết nối HTTP dễ dàng trên Logcat.
 
 ## 🛠️ Công nghệ & Thư viện sử dụng
 - **Language**: Kotlin
-- **Architecture**: MVVM + Repository Pattern
-- **Networking**: Retrofit 2.11.0, Gson Converter, OkHttp 3 Logging Interceptor
-- **Async**: Kotlin Coroutines (`viewModelScope`, `Dispatchers.IO`), LiveData
-- **UI**: XML Views, ViewBinding, RecyclerView, Material 3
+- **Architecture**: MVVM (Model-View-ViewModel) + Repository Pattern
+- **Networking**: Retrofit 2.11.0, Gson Converter, OkHttp 4.12.0 Logging Interceptor
+- **Async & Reactive**: Kotlin Coroutines (`viewModelScope`, `Dispatchers.IO`), LiveData
+- **UI Components**: XML Views, ViewBinding, RecyclerView, CardView, Material 3 / AppCompat
+- **Image Loading**: Coil 2.7.0
 
-## ⚙️ Hướng dẫn Cấu hình local.properties
-Vì lý do bảo mật, `GEMINI_API_KEY` không được lưu trữ trong mã nguồn công khai. Để chạy ứng dụng, bạn cần thêm API key vào file `local.properties` ở thư mục gốc của dự án:
-
-1. Mở hoặc tạo file `local.properties` tại thư mục gốc (`Mobie-app-main/local.properties`).
-2. Thêm dòng sau:
-   ```properties
-   GEMINI_API_KEY=your_actual_gemini_api_key_here
-   ```
-3. Lấy API key miễn phí tại [Google AI Studio](https://aistudio.google.com/).
+## 📂 Cấu trúc Thư mục Dự án
+```text
+vn.edu.vlsc.lab6_retrofit_api_2500115586/
+├── api/
+│   ├── ApiService.kt
+│   └── RetrofitClient.kt
+├── model/
+│   └── Product.kt
+├── repository/
+│   └── ProductRepository.kt
+├── viewmodel/
+│   ├── ProductViewModel.kt
+│   └── ProductDetailViewModel.kt
+├── adapter/
+│   └── ProductAdapter.kt
+└── ui/
+    ├── MainActivity.kt
+    └── DetailActivity.kt
+```
 
 ## 📸 Minh chứng Thực thi (Screenshots)
-*(Đặt ảnh chụp màn hình ứng dụng chatbot tại đây)*
+*(Đặt ảnh chụp màn hình ứng dụng Lab 6 tại đây)*
 
 ---
 - **Họ tên**: Nguyễn Vũ Huy Hoàng

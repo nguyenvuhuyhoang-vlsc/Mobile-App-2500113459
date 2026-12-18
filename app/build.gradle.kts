@@ -1,29 +1,19 @@
-import java.util.Properties
-
-val localProperties = Properties()
-val localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localProperties.load(localPropertiesFile.inputStream())
-}
-val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
-
 plugins {
     alias(libs.plugins.android.application)
 }
 
 android {
-    namespace = "vn.edu.vlsc.lab8a"
+    namespace = "vn.edu.vlsc.lab6_retrofit_api_2500115586"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "vn.edu.vlsc.lab8a"
+        applicationId = "vn.edu.vlsc.lab6_retrofit_api_2500115586"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
     }
 
     buildTypes {
@@ -44,7 +34,6 @@ android {
     }
     buildFeatures {
         viewBinding = true
-        buildConfig = true
     }
 }
 
@@ -66,6 +55,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging)
+
+    // Image Loading (Coil)
+    implementation(libs.coil)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
