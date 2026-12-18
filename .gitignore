@@ -1,0 +1,27 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+
+# Local configuration file (sdk dir, gemini api key, etc.)
+local.properties
+
+# IDE files
+.idea/
+.gradle
+.DS_Store
+/app/build/
+/.gradle/
+/build/
